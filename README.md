@@ -54,7 +54,7 @@ Platform engineer in Dublin. I build infrastructure that's secure by default and
 <!-- REPOS:START -->
 | Repo | What | Pushed |
 | --- | --- | --- |
-| [ha-addons](https://github.com/benkelly/ha-addons) | Home Assistant add-ons <sub>Shell</sub> | 30 Nov 2026 |
+| [ha-addons](https://github.com/benkelly/ha-addons) | Home Assistant add-ons <sub>Shell</sub> | 01 Dec 2026 |
 | [scrobSter](https://github.com/benkelly/scrobSter) | Scrobble the world! <sub>Python</sub> | 28 Nov 2026 |
 | [accumulo-privacy-demo](https://github.com/benkelly/accumulo-privacy-demo) | — <sub>Go</sub> | 26 Nov 2026 |
 | [evervault-rs](https://github.com/benkelly/evervault-rs) | — <sub>Rust</sub> | 25 Nov 2026 |
