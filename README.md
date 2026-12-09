@@ -54,8 +54,8 @@ Platform engineer in Dublin. I build infrastructure that's secure by default and
 <!-- REPOS:START -->
 | Repo | What | Pushed |
 | --- | --- | --- |
+| [corectx](https://github.com/benkelly/corectx) | turn crash dumps into context an AI can use <sub>Go</sub> | 09 Dec 2026 |
 | [mentat-template](https://github.com/benkelly/mentat-template) | Read more about mentat: https://blog.benjamin.ie/mentat <sub>TypeScript</sub> | 09 Dec 2026 |
-| [corectx](https://github.com/benkelly/corectx) | turn crash dumps into context an AI can use <sub>Go</sub> | 08 Dec 2026 |
 | [ha-addons](https://github.com/benkelly/ha-addons) | Home Assistant add-ons <sub>Shell</sub> | 08 Dec 2026 |
 | [accumulo-privacy-demo](https://github.com/benkelly/accumulo-privacy-demo) | — <sub>Go</sub> | 07 Dec 2026 |
 | [opencode-sidepulse](https://github.com/benkelly/opencode-sidepulse) | Show opencode agent status on a SidePulse Pro or Dot LED device. <sub>JavaScript</sub> | 07 Dec 2026 |
