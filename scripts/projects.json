@@ -1,0 +1,15 @@
+{
+  "since": "2026-12-01",
+  "projects": [
+    {"name": "mentat", "repo": "mentat-template", "posts": ["mentat"]},
+    {"name": "cv-pipeline", "repo": "cv-pipeline", "posts": ["my-cv-is-a-ci-pipeline", "dyslexia-doesnt-stop-after-school"]},
+    {"name": "legocam", "posts": ["legocam"]},
+    {"name": "SidePulse", "repo": "opencode-sidepulse", "posts": ["sidepulse"]},
+    {"name": "scrobSter", "repo": "scrobster", "posts": ["scrobster"]},
+    {"name": "MercurySandbox", "repo": "MercurySandbox", "posts": []},
+    {"name": "NiFi + Azure AD", "posts": ["nifi-azure-ad-authentication"]},
+    {"name": "Accumulo privacy", "repo": "accumulo-privacy-demo", "posts": ["accumulo-privacy-at-the-storage-layer"]},
+    {"name": "corectx", "repo": "corectx", "posts": []}
+  ],
+  "ignore": ["benkelly"]
+}
