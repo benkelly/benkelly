@@ -1,10 +1,3 @@
-<a href="https://github.com/benkelly/now-playing-card">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://music.idk.ie/now.svg?theme=dark">
-  <img src="https://music.idk.ie/now.svg?theme=light" alt="What I'm listening to, live from Last.fm via scrobSter" width="520">
-</picture>
-</a>
-
 ## Hi, I'm ben
 
 Platform engineer in Dublin. I build infrastructure that's secure by default and easy to live with.
@@ -12,17 +5,28 @@ Platform engineer in Dublin. I build infrastructure that's secure by default and
 - Six years at **Microsoft Azure**: helped stand up two US sovereign clouds, turned EU data law into architecture for the EU Data Boundary, and ran build and deploy tooling for 100+ Azure Core repos.
 - Most recently **lead platform engineer** at a smart-building startup: AWS, Kubernetes (EKS), Terraform, PKI and just-in-time access.
 - Co-inventor on two US patent applications. Started out as an electrician's apprentice at 15, so I like hardware too.
-- I'm also Dyslexic. I like to write about making tools and documents that work for people like me.
+- I'm also dyslexic. I like to write about making tools and documents that work for people like me.
 
 [CV](https://cv.benjamin.ie) · [LinkedIn](https://www.linkedin.com/in/b3nkelly/) · [Blog](https://blog.benjamin.ie) · [Consulting](https://consulting.benjamin.ie)
+
+### What I'm listening to
+
+<a href="https://github.com/benkelly/now-playing-card">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://music.idk.ie/now.svg?theme=dark">
+  <img src="https://music.idk.ie/now.svg?theme=light" alt="What I'm listening to, live from Last.fm via scrobSter" width="520">
+</picture>
+</a>
 
 ### Things I've built
 
 | | |
 | --- | --- |
-| [**mentat-template**](https://github.com/benkelly/mentat-template) | A private knowledge base your AI tools share. Markdown notes served to Claude and OpenCode over MCP from a Cloudflare Worker, with GitHub sign-in for one account. [Post](https://blog.benjamin.ie/blog/mentat) · [Live demo](https://mentat-demo.idk.ie/graph) |
-| [**cv-pipeline**](https://github.com/benkelly/cv-pipeline) | My CV as code. One LaTeX file builds accessible, dyslexia-friendly and high-contrast PDFs, plus Markdown and JSON, with a preview for every pull request. [Post](https://blog.benjamin.ie/blog/my-cv-is-a-ci-pipeline) |
-| [**scrobSter**](https://github.com/benkelly/scrobster) | Identifies the music playing in every room from mics and cameras, and scrobbles it to Last.fm, ListenBrainz and Maloja. [Post](https://blog.benjamin.ie/blog/scrobster) |
+| [**mentat-template**](https://github.com/benkelly/mentat-template) | A private knowledge base your AI tools share. Markdown notes served to Claude and OpenCode over MCP from a Cloudflare Worker, with GitHub sign-in for one account. [Post](https://blog.benjamin.ie/mentat) · [Live demo](https://mentat-demo.idk.ie/graph) |
+| [**cv-pipeline**](https://github.com/benkelly/cv-pipeline) | My CV as code. One LaTeX file builds accessible, dyslexia-friendly and high-contrast PDFs, plus Markdown and JSON, with a preview for every pull request. [Post](https://blog.benjamin.ie/my-cv-is-a-ci-pipeline) |
+| [**scrobSter**](https://github.com/benkelly/scrobster) | Identifies the music playing in every room from mics and cameras, and scrobbles it to Last.fm, ListenBrainz and Maloja. [Post](https://blog.benjamin.ie/scrobster) |
+| [**corectx**](https://github.com/benkelly/corectx) | Turns crash dumps into context an AI can use. Captures Linux core files from Kubernetes pods and writes a short Markdown crash card for each one, small enough for an LLM context window. |
+| [**accumulo-privacy-demo**](https://github.com/benkelly/accumulo-privacy-demo) | Apache Accumulo puts a security label on every cell. A demo with fake medical and legal records, where the same row shows different cells to different people. [Post](https://blog.benjamin.ie/accumulo-privacy-at-the-storage-layer) |
 | [**MercurySandbox**](https://github.com/benkelly/MercurySandbox) | A self-hosted AI coding-agent stack in sandboxed Docker containers. |
 
 <picture>
