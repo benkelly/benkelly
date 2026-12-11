@@ -4,6 +4,16 @@
 Usage:
   python3 scripts/build_profile.py              # live data
   python3 scripts/build_profile.py --fixtures F # data from a JSON file (for testing)
+  python3 scripts/build_profile.py --suggest    # add new public repos to projects.json
+
+The projects on the map live in scripts/projects.json:
+  projects  name (the label), repo (optional), posts (blog post slugs)
+  ignore    repos that should never be suggested for the map
+  since     only repos created on or after this date are suggested
+
+--suggest looks for public repos that are in neither list, adds them to
+"projects" and writes a pull request body to the file named by --pr-body.
+.github/workflows/new-projects.yml runs it and opens the pull request.
 
 Updates, in place:
 - README.md sections between <!-- NAME:START --> and <!-- NAME:END -->:
@@ -39,17 +49,13 @@ BLOG_RSS = "https://blog.benjamin.ie/api/rss"
 SKIP_REPOS = {"benkelly"}  # this repo
 
 # Projects on the map, and which blog posts belong to each (by slug).
-# Posts linked here always appear on the map, however old.
-PROJECTS = [
-    {"name": "mentat", "posts": ["mentat"]},
-    {"name": "cv-pipeline", "posts": ["my-cv-is-a-ci-pipeline", "dyslexia-doesnt-stop-after-school"]},
-    {"name": "legocam", "posts": ["legocam"]},
-    {"name": "SidePulse", "posts": ["sidepulse"]},
-    {"name": "scrobSter", "posts": ["scrobster"]},
-    {"name": "MercurySandbox", "posts": []},
-    {"name": "NiFi + Azure AD", "posts": ["nifi-azure-ad-authentication"]},
-]
-MAP_MAX_POSTS = 8  # linked posts first, then the newest others, up to this many
+# Posts linked there always appear on the map, however old.
+PROJECTS_FILE = ROOT / "scripts" / "projects.json"
+PROJECTS = json.loads(PROJECTS_FILE.read_text())["projects"]
+MAP_MAX_POSTS = 8   # linked posts first, then the newest others, up to this many
+MAP_NAME_MAX = 19   # longest project label that fits left of its dot
+# Words in a repo name that say nothing about which post it belongs to.
+GENERIC_WORDS = {"demo", "template", "card", "pipeline", "addons", "plugin", "tool", "tools", "test", "docs"}
 
 THEMES = {
     "dark": {"bg": "#0e0f11", "panel": "#16181b", "gold": "#d4a94b", "silver": "#b8bec7",
@@ -118,6 +124,72 @@ def repos(n=5):
     return out[:n]
 
 
+def all_repos():
+    """Every public repo of mine that could be a project, oldest first."""
+    out, page = [], 1
+    while True:
+        batch = github(f"/users/{GITHUB_USER}/repos?type=owner&sort=created&direction=asc&per_page=100&page={page}")
+        for r in batch:
+            if r.get("private") or r.get("fork") or r.get("archived"):
+                continue
+            out.append({"name": r["name"], "url": r["html_url"], "desc": (r.get("description") or "").strip(),
+                        "homepage": (r.get("homepage") or "").strip(), "created": r["created_at"][:10]})
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
+# ---------- new projects ----------
+
+def guess_posts(repo, posts):
+    """Slugs of the posts that look like they are about this repo."""
+    words = {w for w in re.split(r"[^a-z0-9]+", repo["name"].lower()) if len(w) >= 4} - GENERIC_WORDS
+    home = repo["homepage"].rstrip("/")
+    return [p["slug"] for p in posts
+            if (home and home == p["url"]) or words & set(p["slug"].lower().split("-"))]
+
+
+def suggest(repos_, posts, pr_body):
+    """Add new public repos to projects.json. Returns how many were added."""
+    data = json.loads(PROJECTS_FILE.read_text())
+    known = {s.lower() for s in data.get("ignore", [])}
+    for proj in data["projects"]:
+        known |= {proj["name"].lower(), proj.get("repo", "").lower()}
+    new = [r for r in repos_ if r["name"].lower() not in known and r["created"] >= data.get("since", "")]
+    if not new:
+        print("no new projects")
+        return 0
+
+    lines = ["These public repos are new and not on the profile map yet. "
+             "This pull request adds them to `scripts/projects.json`.", ""]
+    for r in new:
+        slugs = guess_posts(r, posts or [])
+        data["projects"].append({"name": r["name"], "repo": r["name"], "posts": slugs})
+        line = f"- [{md(r['name'])}]({r['url']})"
+        if r["desc"]:
+            line += f": {md(r['desc'])}"
+        if slugs:
+            line += " (linked to " + ", ".join(f"`{s}`" for s in slugs) + ")"
+        if len(r["name"]) > MAP_NAME_MAX:
+            line += f". The name is too long for the map, so give it a shorter `name` ({MAP_NAME_MAX} characters at most)."
+        lines.append(line)
+    lines += ["", "Before you merge:", "",
+              "- To keep a repo off the map, move its name from `projects` to `ignore`. "
+              "If you just delete it, or close this pull request, it will be suggested again.",
+              "- Check the `posts` for each one. They are guesses from the repo name and homepage.",
+              "", "The map redraws itself once this is merged."]
+
+    # One project per line, like the file is written by hand.
+    rows = ",\n".join("    " + json.dumps(p, ensure_ascii=False) for p in data["projects"])
+    head = "".join(f"  {json.dumps(k)}: {json.dumps(v)},\n" for k, v in data.items() if k not in ("projects", "ignore"))
+    PROJECTS_FILE.write_text(f'{{\n{head}  "projects": [\n{rows}\n  ],\n'
+                             f'  "ignore": {json.dumps(data.get("ignore", []))}\n}}\n')
+    if pr_body:
+        Path(pr_body).write_text("\n".join(lines) + "\n")
+    print("added: " + ", ".join(r["name"] for r in new))
+    return len(new)
+
+
 # ---------- README sections ----------
 
 def md(s):
@@ -174,7 +246,7 @@ def map_svg(theme, posts):
     keep = [p for p in posts if p["slug"] in linked]
     keep += [p for p in posts if p["slug"] not in linked][: max(0, MAP_MAX_POSTS - len(keep))]
     posts = sorted(keep, key=lambda p: p["date"], reverse=True)
-    left = [p["name"] for p in PROJECTS]
+    left = [trim(p["name"], MAP_NAME_MAX) for p in PROJECTS]
     right = [trim(p["title"].split(":")[0], 24) for p in posts]
     post_slugs = [p["slug"] for p in posts]
     rows = max(len(left), len(right))
@@ -233,13 +305,26 @@ def map_svg(theme, posts):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixtures", help="JSON file with posts, gists and repos, instead of fetching")
+    ap.add_argument("--suggest", action="store_true", help="add new public repos to projects.json, and stop")
+    ap.add_argument("--pr-body", help="with --suggest: write the pull request text to this file")
     args = ap.parse_args()
 
     if args.fixtures:
         data = json.loads(Path(args.fixtures).read_text())
         sources = {k: (lambda v=v: v) for k, v in data.items()}
     else:
-        sources = {"posts": blog_posts, "gists": gists, "repos": repos, }
+        sources = {"posts": blog_posts, "gists": gists, "repos": repos, "all_repos": all_repos}
+
+    if args.suggest:
+        # No try/except here: if GitHub can't be reached the run should fail,
+        # not report "no new projects". A broken blog only costs the post guesses.
+        try:
+            posts = sources["posts"]()
+        except Exception as e:
+            print(f"no post guesses: {e}", file=sys.stderr)
+            posts = []
+        suggest(sources["all_repos"](), posts, args.pr_body)
+        return
 
     def fetch(name):
         try:
