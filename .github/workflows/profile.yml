@@ -21,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The Main ruleset only lets pull requests change main. Deploy keys
+          # are on its bypass list, so the push below goes out with one.
+          # Without the secret this falls back to the Actions token.
+          ssh-key: ${{ secrets.PROFILE_DEPLOY_KEY }}
 
       - name: Rebuild
         env:
