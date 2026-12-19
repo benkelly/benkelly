@@ -58,11 +58,11 @@ Platform engineer in Dublin. I build infrastructure that's secure by default and
 <!-- REPOS:START -->
 | Repo | What | Pushed |
 | --- | --- | --- |
+| [corectx](https://github.com/benkelly/corectx) | turn crash dumps into context an AI can use <sub>Go</sub> | 19 Dec 2026 |
+| [mentat-template](https://github.com/benkelly/mentat-template) | Read more about mentat: https://blog.benjamin.ie/mentat <sub>TypeScript</sub> | 19 Dec 2026 |
+| [accumulo-privacy-demo](https://github.com/benkelly/accumulo-privacy-demo) | — <sub>Go</sub> | 19 Dec 2026 |
 | [ha-addons](https://github.com/benkelly/ha-addons) | Home Assistant add-ons <sub>Shell</sub> | 19 Dec 2026 |
-| [corectx](https://github.com/benkelly/corectx) | turn crash dumps into context an AI can use <sub>Go</sub> | 18 Dec 2026 |
-| [mentat-template](https://github.com/benkelly/mentat-template) | Read more about mentat: https://blog.benjamin.ie/mentat <sub>TypeScript</sub> | 16 Dec 2026 |
 | [scrobSter](https://github.com/benkelly/scrobSter) | Scrobble the world! <sub>Python</sub> | 12 Dec 2026 |
-| [accumulo-privacy-demo](https://github.com/benkelly/accumulo-privacy-demo) | — <sub>Go</sub> | 07 Dec 2026 |
 <!-- REPOS:END -->
 
 <sub>The map and lists update themselves every few hours from my blog and GitHub ([scripts/build_profile.py](scripts/build_profile.py)). The music card is live, drawn by [now-playing-card](https://github.com/benkelly/now-playing-card) from Last.fm, fed by scrobSter.</sub>
