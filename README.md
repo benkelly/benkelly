@@ -58,9 +58,9 @@ Platform engineer in Dublin. I build infrastructure that's secure by default and
 <!-- REPOS:START -->
 | Repo | What | Pushed |
 | --- | --- | --- |
+| [corectx](https://github.com/benkelly/corectx) | turn crash dumps into context an AI can use <sub>Go</sub> | 23 Dec 2026 |
 | [ha-addons](https://github.com/benkelly/ha-addons) | Home Assistant add-ons <sub>Shell</sub> | 23 Dec 2026 |
 | [mentat-template](https://github.com/benkelly/mentat-template) | Read more about mentat: https://blog.benjamin.ie/mentat <sub>TypeScript</sub> | 23 Dec 2026 |
-| [corectx](https://github.com/benkelly/corectx) | turn crash dumps into context an AI can use <sub>Go</sub> | 22 Dec 2026 |
 | [sidepulse-mqtt](https://github.com/benkelly/sidepulse-mqtt) | Show SidePulse agent status and LEDs in Home Assistant over MQTT, and control the LEDs. <sub>Python</sub> | 22 Dec 2026 |
 | [udm-cloudflared](https://github.com/benkelly/udm-cloudflared) | cloudflared on a UniFi gateway <sub>Shell</sub> | 21 Dec 2026 |
 <!-- REPOS:END -->
